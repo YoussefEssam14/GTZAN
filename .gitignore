@@ -1,0 +1,12 @@
+# Virtual environment
+.venv/
+
+# IDE settings
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
