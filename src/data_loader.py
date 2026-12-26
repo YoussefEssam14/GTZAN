@@ -4,7 +4,6 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 from . import config
 
@@ -37,6 +36,49 @@ def split_data(df: pd.DataFrame) -> DataSplits:
         X_rest, y_rest, test_size=config.TEST_SIZE / (1 - config.TRAIN_SIZE),
         stratify=y_rest, random_state=config.RANDOM_SEED)
     return DataSplits(X_train, X_val, X_test, y_train, y_val, y_test)
+
+
+## Building custom StandardScaler and OneHotLabelEncoder from scratch
+
+class StandardScaler:
+    """Z-score standardization using only the fit set's mean and std."""
+
+    def fit(self, X):
+        """Compute the mean and std of the training data.
+        :param X: training data.
+        :return: StandardScaler object."""
+        X = np.asarray(X, dtype=np.float64)
+        self.mean_ = X.mean(axis=0)
+        std = X.std(axis=0)
+        # avoid dividing by zero if a feature is constant
+        self.std_ = np.where(std == 0.0, 1.0, std)
+        return self
+
+    def transform(self, X):
+        X = np.asarray(X, dtype=np.float64)
+        return (X - self.mean_) / self.std_
+
+    def fit_transform(self, X):
+        return self.fit(X).transform(X)
+
+
+class LabelEncoder:
+    """Maps string class labels to sorted integer indices 0..C-1."""
+
+    def fit(self, y):
+        """Compute the one hot encoding for a dataset
+        :params y: training data
+        : return: LabelEncoder object fitted on the training labels only .
+        """
+        self.classes_ = np.unique(np.asarray(y))
+        self.label_to_idx_ = {label: i for i, label in enumerate(self.classes_)}
+        return self
+
+    def transform(self, y):
+        return np.array([self.label_to_idx_[label] for label in np.asarray(y)], dtype=np.int64)
+
+    def fit_transform(self, y):
+        return self.fit(y).transform(y)
 
 
 @dataclass
