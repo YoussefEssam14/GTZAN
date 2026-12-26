@@ -1,0 +1,11 @@
+{
+  "best_epoch": 84,
+  "stopped_epoch": 104,
+  "test_metrics": {
+    "accuracy": 0.7466666666666667,
+    "precision": 0.7558265509000802,
+    "recall": 0.7466666666666666,
+    "f_score": 0.743584017741415
+  },
+  "no_es_test_acc": 0.7666666666666667
+}

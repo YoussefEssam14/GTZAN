@@ -1,0 +1,22 @@
+{
+  "layers": [
+    57,
+    128,
+    64,
+    10
+  ],
+  "lr": 0.02,
+  "batch_size": 32,
+  "l2": 0.05,
+  "epochs": 250,
+  "patience": 20,
+  "best_epoch": 64,
+  "stopped_epoch": 84,
+  "test_metrics": {
+    "accuracy": 0.7133333333333334,
+    "precision": 0.7209635136105723,
+    "recall": 0.7133333333333333,
+    "f_score": 0.7134296477942195
+  },
+  "no_es_test_acc": 0.72
+}
