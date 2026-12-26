@@ -122,6 +122,11 @@ class NumpyNeuralNetwork:
 
     def fit(self, X_train, y_train, X_val=None, y_val=None,
             epochs=200, batch_size=32, patience=None, min_delta=0.0):
+        """Train with mini-batch gradient descent and optional early stopping.
+
+        Each epoch shuffles the training set, splits it into chunks of
+        `batch_size`, and runs forward -> backward -> parameter update per chunk.
+        """
         X_train = np.asarray(X_train, dtype=np.float64)
         y_train = np.asarray(y_train, dtype=np.int64)
         has_val = X_val is not None and y_val is not None
@@ -136,10 +141,12 @@ class NumpyNeuralNetwork:
         n = len(X_train)
 
         for epoch in range(1, epochs + 1):
+            # shuffle once per epoch so every mini-batch has a fresh mix of genres
             perm = self.rng.permutation(n)
             X_shuf = X_train[perm]
             y_shuf = y_train[perm]
 
+            # mini-batch gradient descent: update weights after each slice of batch_size
             for start in range(0, n, batch_size):
                 xb = X_shuf[start:start + batch_size]
                 yb = y_shuf[start:start + batch_size]

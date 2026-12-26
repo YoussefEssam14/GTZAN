@@ -9,6 +9,18 @@ from sklearn.preprocessing import StandardScaler
 from . import config
 
 
+def majority_vote(cluster_ids, y):
+    """Map each cluster ID to the most frequent true label inside it (skips DBSCAN noise -1)."""
+    cluster_to_label = {}
+    for cluster_id in np.unique(cluster_ids):
+        if cluster_id == -1:
+            continue
+        labels = y[cluster_ids == cluster_id]
+        values, counts = np.unique(labels, return_counts=True)
+        cluster_to_label[cluster_id] = values[np.argmax(counts)]
+    return cluster_to_label
+
+
 def make_softmax():
     return make_pipeline(StandardScaler(), LogisticRegression())
 
@@ -39,14 +51,7 @@ class ClusterClassifier:
         X_reduced = self.pca.transform(X_scaled)
 
         cluster_ids = self.clusterer.fit_predict(X_reduced)
-
-        self.cluster_to_label_ = {}
-        for cluster_id in np.unique(cluster_ids):
-            if cluster_id == -1:        # DBSCAN noise is not a cluster
-                continue
-            labels = y[cluster_ids == cluster_id]
-            values, counts = np.unique(labels, return_counts=True)
-            self.cluster_to_label_[cluster_id] = values[np.argmax(counts)]
+        self.cluster_to_label_ = majority_vote(cluster_ids, y)
 
         if self.algorithm == "dbscan":
             core_indices = self.clusterer.core_sample_indices_

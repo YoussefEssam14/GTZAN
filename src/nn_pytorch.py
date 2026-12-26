@@ -78,6 +78,7 @@ class PyTorchNeuralNetwork:
         wait = 0
 
         for epoch in range(1, epochs + 1):
+            # mini-batch gradient descent (DataLoader shuffles and yields batch_size chunks)
             self.model.train()
             for xb, yb in loader:
                 optimizer.zero_grad()
