@@ -11,6 +11,10 @@ Every model uses the same 70 / 15 / 15 stratified split with seed 42 (700 train,
 - `src/nn_numpy.py` - MLP from scratch with just numpy (ReLU, softmax, cross-entropy, optional L2, mini-batch SGD, early stopping)
 - `src/nn_pytorch.py` - same network in pytorch for the bonus
 - `src/evaluation.py` - metrics, confusion matrix, loss plot helper
+- `notebooks/load_and_explore.ipynb` - quick look at the dataset
+- `notebooks/softmax.ipynb` - Lab 4 softmax regression
+- `notebooks/k-means_and_dbscan.ipynb` - Lab 4 K-Means and DBSCAN clustering classifiers
+- `notebooks/compare_and_discuss.ipynb` - compares the Lab 4 models
 - `notebooks/neural_network_numpy.ipynb` - tuning on val, loss curves with and without early stopping, test accuracy vs softmax
 - `notebooks/neural_network_pytorch.ipynb` - pytorch run with the same settings and a comparison table/plot
 - `results/` - plots, csv, and the saved json configs
@@ -42,6 +46,8 @@ Picked these from the validation set grid in the numpy notebook:
 | model | acc | precision | recall | f1 |
 | --- | ---: | ---: | ---: | ---: |
 | Softmax (Lab 4) | 0.7600 | 0.7713 | 0.7600 | 0.7615 |
+| K-Means (Lab 4) | 0.6400 | 0.6519 | 0.6400 | 0.6411 |
+| DBSCAN (Lab 4) | 0.4333 | 0.4902 | 0.4333 | 0.3805 |
 | NumPy NN (stopped 84, best 64) | 0.7133 | 0.7210 | 0.7133 | 0.7134 |
 | PyTorch NN (stopped 104, best 84) | 0.7467 | 0.7558 | 0.7467 | 0.7436 |
 
